@@ -1,4 +1,4 @@
-package com.mk.backend;
+package com.sk.backend;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
