@@ -67,12 +67,7 @@ public class Memories {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Memories memories = (Memories) o;
-        return Objects.equals(id, memories.id) &&
-                Objects.equals(childName, memories.childName) &&
-                Objects.equals(title, memories.title) &&
-                Objects.equals(date, memories.date) &&
-                Objects.equals(description, memories.description) &&
-                Objects.equals(photoUrl, memories.photoUrl);
+        return Objects.equals(id, memories.id) && Objects.equals(childName, memories.childName) && Objects.equals(title, memories.title) && Objects.equals(date, memories.date) && Objects.equals(description, memories.description) && Objects.equals(photoUrl, memories.photoUrl);
     }
 
     @Override
