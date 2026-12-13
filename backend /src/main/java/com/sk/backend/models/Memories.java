@@ -23,6 +23,15 @@ public class Memories {
     // Default constructor required by JPA
     public Memories() {}
 
+    public Memories(String childName, String title, String date, String description, String photoUrl) {
+        this.childName = childName;
+        this.title = title;
+        this.date = date;
+        this.description = description;
+        this.photoUrl = photoUrl;
+    }
+
+
     // Getters and Setters
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
