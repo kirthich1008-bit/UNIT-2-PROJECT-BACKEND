@@ -1,6 +1,9 @@
 package com.sk.backend.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 import java.util.Objects;
 
 @Entity
@@ -12,13 +15,22 @@ public class Memories {
     private Integer id;
 
     private String childName;
+
+    @NotBlank(message = "Title is required")
+    @Size(min = 2, max = 15, message = "Name must be 2-15 characters long")
     private String title;
+
     private String date;
 
-    @Column(length = 1000)
+    @NotBlank(message = "Description is required")
+    @Size(min = 2, max = 1000, message = "Name must be 2-1000 characters long")
     private String description;
 
     private String photoUrl;
+
+    @ManyToOne
+    @JoinColumn(name = "baby_id")
+    private BabiesProfiles babiesProfiles;
 
     // Default constructor required by JPA
     public Memories() {}

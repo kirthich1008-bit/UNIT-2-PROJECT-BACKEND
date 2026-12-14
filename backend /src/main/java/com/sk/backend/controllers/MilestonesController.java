@@ -2,6 +2,7 @@ package com.sk.backend.controllers;
 
 import com.sk.backend.models.Milestones;
 import com.sk.backend.repositories.MilestonesRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -44,7 +45,7 @@ public class MilestonesController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<Milestones> createMilestone(@RequestBody Milestones newMilestone) {
+    public ResponseEntity<Milestones> createMilestone(@Valid @RequestBody Milestones newMilestone) {
         Milestones savedMilestone = milestonesRepository.save(newMilestone);
         return new ResponseEntity<>(savedMilestone, HttpStatus.CREATED);
     }

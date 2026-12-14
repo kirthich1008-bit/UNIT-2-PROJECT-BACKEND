@@ -1,38 +1,59 @@
 package com.sk.backend.exceptions;
 
-
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import java.time.LocalDateTime;
+import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
+
+import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @RestControllerAdvice
+public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
-public class GlobalExceptionHandler {
-    @ExceptionHandler(ResourceNotFoundException.class)
+    @Override
 
-    public ResponseEntity<Map<String, Object>> handleNotFound(ResourceNotFoundException exception) {
-        return buildResponse(HttpStatus.NOT_FOUND, exception.getMessage());
+    protected ResponseEntity<Object> handleNoResourceFoundException(NoResourceFoundException ex,
+                                                                    HttpHeaders headers,
+                                                                    HttpStatusCode status,
+                                                                    WebRequest request) {
 
+        Map<String, Object> errorResponse = new HashMap<>();
+        errorResponse.put("statusCode", HttpStatus.NOT_FOUND.value());
+        errorResponse.put("message", "No data found for " + ex.getResourcePath());
+        errorResponse.put("timestamp", new Date());
+        errorResponse.put("errorCode", "NOT_FOUND");
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
     }
 
-    @ExceptionHandler(Exception.class)
+    @Override
 
-    public ResponseEntity<Map<String, Object>> handleGeneralException(Exception exception) {
-        return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong");
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
+                                                                  HttpHeaders headers,
+                                                                  HttpStatusCode status,
+                                                                  WebRequest request) {
 
-    }
+        Map<String, Object> errorResponse = new HashMap<>();
+        List<String> errors = ex.getBindingResult()
+                             .getFieldErrors()
+                             .stream()
+                             .map(field -> field.getDefaultMessage())
+                             .collect(Collectors.toList());
 
-    private ResponseEntity<Map<String, Object>> buildResponse(HttpStatus status, String message) {
+        errorResponse.put("statusCode", HttpStatus.BAD_REQUEST.value());
+        errorResponse.put("message", errors);
+        errorResponse.put("timestamp", new Date());
+        errorResponse.put("errorCode", "VALIDATION FAILED");
 
-        Map<String, Object> response = new HashMap<>();
-        response.put("timestamp", LocalDateTime.now());
-        response.put("status", status.value());
-        response.put("error", status.getReasonPhrase());
-        response.put("message", message);
-        return new ResponseEntity<>(response, status);
+        return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
     }
 }

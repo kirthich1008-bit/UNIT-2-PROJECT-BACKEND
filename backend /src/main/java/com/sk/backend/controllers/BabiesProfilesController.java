@@ -6,7 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Optional;
 
@@ -37,7 +37,7 @@ public class BabiesProfilesController {
 
     // POST create a new profile
     @PostMapping("/add")
-    public ResponseEntity<BabiesProfiles> createProfile(@RequestBody BabiesProfiles profile) {
+    public ResponseEntity<BabiesProfiles> createProfile(@Valid  @RequestBody BabiesProfiles profile) {
         BabiesProfiles savedProfile = babiesProfilesRepository.save(profile);
         return new ResponseEntity<>(savedProfile, HttpStatus.CREATED);
     }
