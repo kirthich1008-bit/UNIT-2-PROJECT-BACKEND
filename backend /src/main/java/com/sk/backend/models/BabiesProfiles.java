@@ -24,10 +24,7 @@ public class BabiesProfiles {
     private String state;
     private String time;
     private String place;
-
-
     private String hospital;
-
     private String deliveredDoctor;
     private String birthWeight;
     private String pediatrician;
