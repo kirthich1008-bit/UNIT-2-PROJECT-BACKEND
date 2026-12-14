@@ -20,13 +20,13 @@ public class MemoriesController {
 
     // Get all memories
     @GetMapping
-    public ResponseEntity<List<Memories>> getAllMemories() {
+    public ResponseEntity<List<Memories>> findAll() {
         return ResponseEntity.ok(memoriesRepository.findAll());
     }
 
     // Get memory by ID
     @GetMapping("/{id}")
-    public ResponseEntity<Memories> getMemoryById(@PathVariable Integer id) {
+    public ResponseEntity<Memories> findById(@PathVariable Integer id) {
 
         Memories memory = memoriesRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Memory not found with id: " + id));
@@ -35,7 +35,7 @@ public class MemoriesController {
     }
 
     @GetMapping("/child/{childName}")
-    public ResponseEntity<List<Memories>> getMemoriesByChildName(@PathVariable String childName) {
+    public ResponseEntity<List<Memories>> findByChildName(@PathVariable String childName) {
         return ResponseEntity.ok(memoriesRepository.findByChildName(childName));
     }
 
