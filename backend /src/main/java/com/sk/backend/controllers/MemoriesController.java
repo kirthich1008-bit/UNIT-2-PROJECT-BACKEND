@@ -34,7 +34,6 @@ public class MemoriesController {
         return ResponseEntity.ok(memory);
     }
 
-    // Get memories by child name
     @GetMapping("/child/{childName}")
     public ResponseEntity<List<Memories>> getMemoriesByChildName(@PathVariable String childName) {
         return ResponseEntity.ok(memoriesRepository.findByChildName(childName));
