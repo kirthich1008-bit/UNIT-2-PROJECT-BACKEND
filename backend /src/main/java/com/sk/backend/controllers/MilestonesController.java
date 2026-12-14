@@ -43,7 +43,7 @@ public class MilestonesController {
         }
     }
 
-    @PostMapping
+    @PostMapping("/add")
     public ResponseEntity<Milestones> createMilestone(@RequestBody Milestones newMilestone) {
         Milestones savedMilestone = milestonesRepository.save(newMilestone);
         return new ResponseEntity<>(savedMilestone, HttpStatus.CREATED);
