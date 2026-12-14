@@ -6,6 +6,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 
 import java.util.Objects;
 
@@ -18,7 +21,10 @@ public class BabiesProfiles {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @NotBlank(message = "Name is required")
+    @Size(min = 2, max = 15, message = "Name must be 2-15 characters long")
     private String name;
+
     private String nickName;
     private String dob;
     private String state;
