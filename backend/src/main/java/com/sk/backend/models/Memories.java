@@ -15,7 +15,7 @@ public class Memories {
     private String title;
     private String date;
 
-    @Column(length = 1000)
+    @Column(length = 1500)
     private String description;
 
     @Lob
