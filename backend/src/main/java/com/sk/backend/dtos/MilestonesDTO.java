@@ -13,7 +13,7 @@ public class MilestonesDTO {
     private String childName;
 
     @NotBlank(message = "Milestone title is required")
-    @Size(max = 100, message = "Title cannot exceed 100 characters")
+    @Size(max = 150, message = "Title cannot exceed 150 characters")
     private String title;
 
     @Size(max = 500, message = "Description cannot exceed 500 characters")
