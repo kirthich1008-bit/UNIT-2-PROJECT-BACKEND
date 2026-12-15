@@ -1,0 +1,39 @@
+import { Routes, Route } from 'react-router'; 
+import Header from './components/Layout/Header';
+import HomePage from './components/Pages/Home';
+import AboutPage from './components/Pages/About';
+import ProfilePage from './components/Pages/ChildrenProfile';
+import MemoryPage from './components/Pages/Memories';
+import MilestonePage from './components/Pages/Milestones';
+import GalleryPage from './components/Pages/Gallery';
+import LettersPage from './components/Pages/Letters';
+import Footer from './components/Layout/Footer';
+import './App.css';
+
+
+function App() {
+
+  return (
+    <>
+      <Header />
+      <main>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/childrenprofile" element={<ProfilePage />} />
+          <Route path="/memories" element={<MemoryPage />} />
+          <Route path="/milestones" element={<MilestonePage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/letters" element={<LettersPage />} />
+        </Routes>
+      </main>
+      <Footer />
+    </>
+  );
+};
+
+export default App;
+
+
+
+
