@@ -29,7 +29,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         Map<String, Object> errorResponse = new HashMap<>();
         errorResponse.put("statusCode", HttpStatus.NOT_FOUND.value());
         errorResponse.put("message", "No data found for " + ex.getResourcePath());
-        errorResponse.put("timestamp", new Date());
+        errorResponse.put("timestamp ", new Date());
         errorResponse.put("errorCode", "NOT_FOUND");
 
         return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
