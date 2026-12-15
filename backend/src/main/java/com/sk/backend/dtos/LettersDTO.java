@@ -17,7 +17,7 @@ public class LettersDTO {
     private String letterDate;
 
     @NotBlank(message = "Letter details are required")
-    @Size(max = 1500, message = "Details cannot exceed 1500 characters")
+    @Size(max = 1550, message = "Details cannot exceed 1500 characters")
     private String details;
 
     public LettersDTO() {
