@@ -15,11 +15,15 @@ public class Milestones {
     private String title;
     private String date;
     private String description;
+
+    @Lob
+    @Column(name = "photo_url", columnDefinition = "LONGTEXT")
     private String photoUrl;
 
 
+
     @ManyToOne
-    @JoinColumn(name = "baby_id")
+    @JoinColumn(name = "babiesProfiles")
     private BabiesProfiles babiesProfiles;
 
     // Default constructor required by JPA

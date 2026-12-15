@@ -15,6 +15,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/milestones")
+@CrossOrigin(origins = "http://localhost:5173")
 public class MilestonesController {
 
     @Autowired
@@ -40,19 +41,15 @@ public class MilestonesController {
     }
 
     @GetMapping("/child/{childName}")
-    public ResponseEntity<?> findByChildName(@PathVariable String childName) {
+    public ResponseEntity<List<MilestonesDTO>> findByChildName(@PathVariable String childName) {
         List<MilestonesDTO> milestonesList = milestonesRepository.findByChildName(childName)
                 .stream()
                 .map(this::convertToDTO)
                 .collect(Collectors.toList());
-        if (!milestonesList.isEmpty()) {
-            return new ResponseEntity<>(milestonesList, HttpStatus.OK);
-        } else {
-            return new ResponseEntity<>("No milestones found for child: " + childName, HttpStatus.NOT_FOUND);
-        }
+        return new ResponseEntity<>(milestonesList, HttpStatus.OK);
     }
 
-    @PostMapping("/add")
+    @PostMapping
     public ResponseEntity<MilestonesDTO> createMilestone(@Valid @RequestBody MilestonesDTO newMilestoneDTO) {
         Milestones entity = convertToEntity(newMilestoneDTO);
         Milestones savedMilestone = milestonesRepository.save(entity);
@@ -87,7 +84,7 @@ public class MilestonesController {
         }
     }
 
-    // --- Helper Mapping Methods ---
+
 
     private MilestonesDTO convertToDTO(Milestones entity) {
         MilestonesDTO dto = new MilestonesDTO();
@@ -102,7 +99,7 @@ public class MilestonesController {
         return dto;
     }
 
-    // In convertToEntity:
+
     private Milestones convertToEntity(MilestonesDTO dto) {
         Milestones entity = new Milestones();
         entity.setChildName(dto.getChildName());

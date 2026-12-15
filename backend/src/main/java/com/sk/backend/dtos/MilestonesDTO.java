@@ -5,19 +5,18 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
-
 public class MilestonesDTO {
 
     private Integer id;
 
-    @NotNull(message = "Baby Name is required")
+    @NotBlank(message = "Baby Name is required")
     private String childName;
 
     @NotBlank(message = "Milestone title is required")
     @Size(max = 100, message = "Title cannot exceed 100 characters")
     private String title;
 
-    @Size(max = 1000, message = "Description cannot exceed 500 characters")
+    @Size(max = 500, message = "Description cannot exceed 500 characters")
     private String description;
 
     @NotNull(message = "Milestone date is required")
@@ -29,20 +28,18 @@ public class MilestonesDTO {
     public MilestonesDTO() {}
 
     // Parameterized constructor
-
     public MilestonesDTO(Integer id, String childName,
                          String title, String description,
                          LocalDate milestoneDate,
                          String photoUrl) {
-
         this.id = id;
         this.childName = childName;
         this.title = title;
         this.description = description;
         this.milestoneDate = milestoneDate;
         this.photoUrl = photoUrl;
-
     }
+
 
     // Getters and Setters
 

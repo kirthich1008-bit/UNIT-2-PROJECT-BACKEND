@@ -1,5 +1,7 @@
 package com.sk.backend.dtos;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Lob;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -20,6 +22,8 @@ public class MemoriesDTO {
     @NotBlank(message = "Memory date is required")
     private String memoryDate;
 
+    @Lob
+    @Column(name = "photo_url", columnDefinition = "LONGTEXT")
     private String photoUrl;
 
     // Default constructor
