@@ -1,9 +1,6 @@
 package com.sk.backend.models;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-
 import java.util.Objects;
 
 @Entity
@@ -15,21 +12,18 @@ public class Memories {
     private Integer id;
 
     private String childName;
-
-    @NotBlank(message = "Title is required")
-    @Size(min = 2, max = 15, message = "Name must be 2-15 characters long")
     private String title;
-
     private String date;
 
-    @NotBlank(message = "Description is required")
-    @Size(min = 2, max = 1000, message = "Name must be 2-1000 characters long")
+    @Column(length = 1500)
     private String description;
 
+    @Lob
+    @Column(columnDefinition = "LONGTEXT")
     private String photoUrl;
 
     @ManyToOne
-    @JoinColumn(name = "baby_id")
+    @JoinColumn(name = "babiesProfiles")
     private BabiesProfiles babiesProfiles;
 
     // Default constructor required by JPA
@@ -42,7 +36,6 @@ public class Memories {
         this.description = description;
         this.photoUrl = photoUrl;
     }
-
 
     // Getters and Setters
     public Integer getId() { return id; }
@@ -63,6 +56,7 @@ public class Memories {
     public String getPhotoUrl() { return photoUrl; }
     public void setPhotoUrl(String photoUrl) { this.photoUrl = photoUrl; }
 
+
     @Override
     public String toString() {
         return "Memories{" +
@@ -71,15 +65,19 @@ public class Memories {
                 ", title='" + title + '\'' +
                 ", date='" + date + '\'' +
                 ", description='" + description + '\'' +
-                ", photoUrl='" + photoUrl + '\'' +
-                '}';
+                '}'; // Omitted photoUrl to avoid flooding console logs with huge Base64 strings
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Memories memories = (Memories) o;
-        return Objects.equals(id, memories.id) && Objects.equals(childName, memories.childName) && Objects.equals(title, memories.title) && Objects.equals(date, memories.date) && Objects.equals(description, memories.description) && Objects.equals(photoUrl, memories.photoUrl);
+        return Objects.equals(id, memories.id) &&
+                Objects.equals(childName, memories.childName) &&
+                Objects.equals(title, memories.title) &&
+                Objects.equals(date, memories.date) &&
+                Objects.equals(description, memories.description) &&
+                Objects.equals(photoUrl, memories.photoUrl);
     }
 
     @Override

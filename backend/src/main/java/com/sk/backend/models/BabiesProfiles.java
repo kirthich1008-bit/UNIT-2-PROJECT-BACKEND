@@ -1,30 +1,21 @@
 package com.sk.backend.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-
-
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 @Entity
 @Table(name = "babies_profiles")
-
 public class BabiesProfiles {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @NotBlank(message = "Name is required")
-    @Size(min = 2, max = 15, message = "Name must be 2-15 characters long")
     private String name;
-
     private String nickName;
     private String dob;
     private String state;
@@ -37,12 +28,30 @@ public class BabiesProfiles {
     private String presentAge;
     private String homeAddress;
 
+    @OneToMany(mappedBy = "babiesProfiles",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    @JsonIgnore
+    private List<Memories> memories = new ArrayList<>();
+
+    @OneToMany(mappedBy = "babiesProfiles",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    @JsonIgnore
+    private List<Milestones> milestones = new ArrayList<>();
+
+    @OneToMany(mappedBy = "babiesProfiles",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    @JsonIgnore
+    private List<Letters> letters = new ArrayList<>();
+
     public BabiesProfiles() {
     }
 
     public BabiesProfiles(String name, String nickName, String dob, String state, String time,
-                         String place, String hospital, String deliveredDoctor, String birthWeight,
-                         String pediatrician, String presentAge, String homeAddress) {
+                          String place, String hospital, String deliveredDoctor, String birthWeight,
+                          String pediatrician, String presentAge, String homeAddress) {
         this.name = name;
         this.nickName = nickName;
         this.dob = dob;
@@ -96,9 +105,19 @@ public class BabiesProfiles {
     public String getHomeAddress() { return homeAddress; }
     public void setHomeAddress(String homeAddress) { this.homeAddress = homeAddress; }
 
+    public List<Memories> getMemories() { return memories; }
+    public void setMemories(List<Memories> memories) { this.memories = memories; }
+
+    public List<Milestones> getMilestones() { return milestones; }
+    public void setMilestones(List<Milestones> milestones) { this.milestones = milestones; }
+
+    public List<Letters> getLetters() { return letters; }
+    public void setLetters(List<Letters> letters) { this.letters = letters; }
+
+
     @Override
     public String toString() {
-        return "BabiesProfile{" +
+        return "BabiesProfiles{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", nickName='" + nickName + '\'' +
