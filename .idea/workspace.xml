@@ -5,13 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1f176586-a2ff-41be-8aef-e0f88061b801" name="Changes" comment="initial commit">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/components/Pages/PhotoComparission.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/components/ReusableComponents/AlertModal.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/sk/backend/controllers/MemoriesController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/sk/backend/controllers/MemoriesController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/App.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/Pages/Letters.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/Pages/Letters.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/Pages/Memories.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/Pages/Memories.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/components/Pages/Milestones.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/Pages/Milestones.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/Pages/Pages.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/Pages/Pages.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -155,6 +155,7 @@
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
+    <MESSAGE value="Added edit and update features in these code and with css" />
     <MESSAGE value="initial commit" />
     <option name="LAST_COMMIT_MESSAGE" value="initial commit" />
   </component>
