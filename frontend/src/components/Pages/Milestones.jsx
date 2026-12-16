@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 import Button from '../ReusableComponents/Buttons';
 import InputField from '../ReusableComponents/Forms';
+import AlertModal from '../ReusableComponents/AlertModal';
 import './Pages.css';
 
 function MilestonePage() {
@@ -192,6 +193,9 @@ function MilestonePage() {
     setDate(milestone.milestoneDate || '');
     setDescription(milestone.description || '');
     setPhoto(milestone.photoUrl || '');
+    if (formRef.current) {
+      formRef.current.reset();
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -249,6 +253,7 @@ function MilestonePage() {
               <InputField
                   label="Upload Photo:"
                   type="file"
+                  accept="image/*"
                   onChange={handlePhotoChange}
               />
               {photo && (
@@ -277,18 +282,12 @@ function MilestonePage() {
 
         <br /><br />
 
-        {/* Validation and success messages */}
-        {modalConfig.isOpen && (
-            <div className="modal">
-              <p>{modalConfig.message}</p>
-              <button
-                  type="button"
-                  onClick={() => setModalConfig({ isOpen: false, message: '' })}
-              >
-                OK
-              </button>
-            </div>
-        )}
+        {/* Reusable AlertModal for validation and success messages */}
+        <AlertModal
+            isOpen={modalConfig.isOpen}
+            message={modalConfig.message}
+            onClose={() => setModalConfig({ isOpen: false, message: '' })}
+        />
 
         <h2>Milestones of {selectedChild}</h2>
 
@@ -329,4 +328,6 @@ function MilestonePage() {
       </div>
   );
 }
+
+export default MilestonePage;
 
