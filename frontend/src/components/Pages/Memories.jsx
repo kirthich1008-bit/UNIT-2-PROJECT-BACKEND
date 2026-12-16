@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef} from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 import Button from '../ReusableComponents/Buttons';
 import InputField from '../ReusableComponents/Forms';
+import AlertModal from '../ReusableComponents/AlertModal';
 import './Pages.css';
 
 function MemoryPage() {
@@ -286,17 +287,12 @@ function MemoryPage() {
             <br />
             <br />
 
-            {/* Validation and success messages */}
-            {modalConfig.isOpen && (
-                <div className="modal">
-                    <p>{modalConfig.message}</p>
-                    <button
-                        onClick={() => setModalConfig({ isOpen: false, message: '' })}
-                    >
-                        OK
-                    </button>
-                </div>
-            )}
+            {/* Reusable AlertModal for validation and success messages */}
+            <AlertModal
+                isOpen={modalConfig.isOpen}
+                message={modalConfig.message}
+                onClose={() => setModalConfig({ isOpen: false, message: '' })}
+            />
 
             <h2>Memories of {selectedChild}</h2>
             {loading && <p>Loading memories...</p>}
@@ -324,11 +320,19 @@ function MemoryPage() {
                         <h3>{memory.title}</h3>
                         <h4>{memory.memoryDate}</h4>
                         <p>{memory.description}</p>
-                        <div className="memory-card-actions">
-                            <button onClick={() => handleEditClick(memory)}>
+                        <div className="card-actions">
+                            <button
+                                type="button"
+                                className="edit-btn"
+                                onClick={() => handleEditClick(memory)}
+                            >
                                 Edit Memory
                             </button>
-                            <button onClick={() => deleteMemory(memory.id)}>
+                            <button
+                                type="button"
+                                className="delete-btn"
+                                onClick={() => deleteMemory(memory.id)}
+                            >
                                 Delete Memory
                             </button>
                         </div>
@@ -340,4 +344,3 @@ function MemoryPage() {
 }
 
 export default MemoryPage;
-

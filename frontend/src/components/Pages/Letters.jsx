@@ -1,5 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router';
+import Button from '../ReusableComponents/Buttons';
+import InputField from '../ReusableComponents/Forms';
+import AlertModal from '../ReusableComponents/AlertModal';
 import './Pages.css';
 
 function LetterPage() {
@@ -15,7 +18,7 @@ function LetterPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  // For alerting message to the user that all data should be filled to proceed further to save data.
+  // Modal state for validation and success alerts
   const [modalConfig, setModalConfig] = useState({ isOpen: false, message: '' });
 
   // 1. Fetch letters for the selected child from Spring Boot
@@ -30,7 +33,7 @@ function LetterPage() {
 
       try {
         const response = await fetch(
-          `http://localhost:8081/api/letters/child/${encodeURIComponent(selectedChild)}`
+            `http://localhost:8081/api/letters/child/${encodeURIComponent(selectedChild)}`
         );
 
         if (!response.ok) {
@@ -38,6 +41,7 @@ function LetterPage() {
         }
 
         const data = await response.json();
+
         if (isMounted) {
           setLetters(data);
         }
@@ -77,11 +81,11 @@ function LetterPage() {
   const addLetter = async (e) => {
     e.preventDefault();
 
-    // alerting modal message.
     if (!selectedChild) {
       setModalConfig({ isOpen: true, message: 'Please select a child!' });
       return;
     }
+
     if (!title.trim() || !date || !details.trim()) {
       setModalConfig({ isOpen: true, message: 'Please fill all required fields!' });
       return;
@@ -97,12 +101,12 @@ function LetterPage() {
     try {
       if (editLetter) {
         const response = await fetch(
-          `http://localhost:8081/api/letters/${editLetter}`,
-          {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(letterPayload),
-          }
+            `http://localhost:8081/api/letters/${editLetter}`,
+            {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(letterPayload),
+            }
         );
 
         if (!response.ok) {
@@ -111,9 +115,9 @@ function LetterPage() {
 
         const updatedLetter = await response.json();
         setLetters((prevLetters) =>
-          prevLetters.map((item) =>
-            item.id === editLetter ? updatedLetter : item
-          )
+            prevLetters.map((item) =>
+                item.id === editLetter ? updatedLetter : item
+            )
         );
         resetForm();
         setModalConfig({ isOpen: true, message: 'Letter updated successfully!' });
@@ -151,6 +155,7 @@ function LetterPage() {
       }
 
       setLetters((prevLetters) => prevLetters.filter((item) => item.id !== id));
+
       if (editLetter === id) {
         resetForm();
       }
@@ -164,83 +169,115 @@ function LetterPage() {
   const edit = (id) => {
     const letterToEdit = letters.find((item) => item.id === id);
     if (!letterToEdit) return;
+
     setEditLetter(id);
     setTitle(letterToEdit.title);
     setDate(letterToEdit.letterDate);
     setDetails(letterToEdit.details);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="letters-data">
-      <h1>Letters:</h1>
-      <label>Select: </label>
+      <div className="letters-data">
+        <h1>Letters:</h1>
 
-      <button type="button" className={selectedChild === 'Duggu' ? 'active' : ''} onClick={() => handleChildChange('Duggu')}>
-        Duggu
-      </button>
+        <label>Select: </label>
+        <Button
+            type="button"
+            className={selectedChild === 'Duggu' ? 'active' : ''}
+            onClick={() => handleChildChange('Duggu')}
+        >
+          Duggu
+        </Button>
+        <Button
+            type="button"
+            className={selectedChild === 'Mikku' ? 'active' : ''}
+            onClick={() => handleChildChange('Mikku')}
+        >
+          Mikku
+        </Button>
 
-      <button type="button" className={selectedChild === 'Mikku' ? 'active' : ''} onClick={() => handleChildChange('Mikku')}>
-        Mikku
-      </button>
+        <br /><br />
 
-      <form onSubmit={addLetter}>
-        <div className="letters-form">
-          <h2>{editLetter ? 'Edit Letter' : 'New Letter'}</h2>
+        <form onSubmit={addLetter}>
+          <div className="letters-form">
+            <h2>{editLetter ? 'Edit Letter' : 'New Letter'}</h2>
 
-          <div>
-            <label>Title: </label>
-            <input type="text" value={title} onChange={(e) => setTitle(e.target.value)}/>
+            <InputField
+                label="Title:"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+            />
+            <br /><br />
+
+            <InputField
+                label="Date:"
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+            />
+            <br /><br />
+
+            <InputField
+                label="Letter:"
+                type="textarea"
+                value={details}
+                onChange={(e) => setDetails(e.target.value)}
+                rows="10"
+                columns="10"
+                maxLength="800"
+            />
+            <br /><br />
+
+            <Button type="submit">
+              {editLetter ? 'Update Letter' : 'Save Letter'}
+            </Button>
+            {editLetter && (
+                <Button type="button" onClick={resetForm}>
+                  Cancel
+                </Button>
+            )}
           </div>
+        </form>
 
-          <div>
-            <label>Date: </label>
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)}/>
-          </div>
+        {/* Reusable AlertModal for validation and status alerts */}
+        <AlertModal
+            isOpen={modalConfig.isOpen}
+            message={modalConfig.message}
+            onClose={() => setModalConfig({ isOpen: false, message: '' })}
+        />
 
-          <div>
-            <label>Letter: </label>
-            <textarea value={details} onChange={(e) => setDetails(e.target.value)} rows={10} cols={10} maxLength={800}/>
-          </div>
+        <br /><br />
 
-          <button type="submit">{editLetter ? 'Update Letter' : 'Save Letter'}</button>
-        </div>
-      </form>
+        <h2>{selectedChild ? `Letters for ${selectedChild}` : 'Letters'}</h2>
 
-      {/* Modal conditional rendering to make sure all fields are filled */}
-      {modalConfig.isOpen && (
-        <div className="modal">
-          <p>{modalConfig.message}</p>
+        {loading && <p>Loading letters...</p>}
+        {error && <p>{error}</p>}
 
-          <button type="button" onClick={() => setModalConfig({ isOpen: false, message: '' })}>
-            OK
-          </button>
-        </div>
-      )}
-
-      <br /><br />
-
-      <h2>Letters for {selectedChild}</h2>
-
-      {loading && <p>Loading letters...</p>}
-      {error && <p>{error}</p>}
-
-      {!loading && !error && (!selectedChild || letters.length === 0) ? (
-        <p>No letters for {selectedChild} to Display.</p>
-      ) : (
-        <div className="letters-grid">
-          {letters.map((item) => (
-            <div key={item.id} className="letter-card">
-              <h3>{item.title}</h3>
-              <h4>{item.letterDate}</h4>
-              <p>{item.details}</p>
-
-              <button type="button" onClick={() => deleteLetter(item.id)}>Delete Letter</button>
-              <button type="button" onClick={() => edit(item.id)}>Edit Letter</button>
+        {!loading && !error && (!selectedChild || letters.length === 0) ? (
+            <p>
+              {selectedChild
+                  ? `No letters for ${selectedChild} to Display.`
+                  : 'Please select a child to view letters.'}
+            </p>
+        ) : (
+            <div className="letters-grid">
+              {letters.map((item) => (
+                  <div key={item.id} className="letter-card">
+                    <h3>{item.title}</h3>
+                    <h4>{item.letterDate}</h4>
+                    <p>{item.details}</p>
+                    <Button type="button" onClick={() => deleteLetter(item.id)}>
+                      Delete Letter
+                    </Button>
+                    <Button type="button" onClick={() => edit(item.id)}>
+                      Edit Letter
+                    </Button>
+                  </div>
+              ))}
             </div>
-          ))}
-        </div>
-      )}
-    </div>
+        )}
+      </div>
   );
 }
 
