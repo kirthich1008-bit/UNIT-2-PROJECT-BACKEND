@@ -9,7 +9,6 @@ function MemoryPage() {
     const location = useLocation();
     const initialChild = location.state?.childName || '';
     const fileInputRef = useRef(null);
-
     const [selectedChild, setSelectedChild] = useState(initialChild);
     const [title, setTitle] = useState('');
     const [date, setDate] = useState('');
