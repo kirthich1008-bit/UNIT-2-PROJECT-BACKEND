@@ -217,6 +217,8 @@ img {
 
 /* MEMORIES */
 
+/* MEMORIES */
+
 .memories-data {
   max-width: 800px;
   margin: 0 auto;
@@ -250,6 +252,7 @@ button:hover {
   background-color: #bdc3c7;
 }
 
+/* Save / Submit button */
 button[type="submit"] {
   background-color: #606062;
   color: white;
@@ -259,13 +262,45 @@ button[type="submit"]:hover {
   background-color: #0b0c0c;
 }
 
+/* Update button state (when editing a memory) */
+button[type="submit"].update-btn {
+  background-color: #2980b9;
+  color: white;
+}
+
+button[type="submit"].update-btn:hover {
+  background-color: #1f6391;
+}
+
+/* Card button container to align Edit & Delete side by side */
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
 .memories-card button {
+  flex: 1;
   background-color: #0f0e0e;
   color: white;
+  margin-right: 0;
+  padding: 8px 10px;
+  font-size: 13px;
 }
 
 .memories-card button:hover {
   background-color: #606062;
+}
+
+/* Distinct Edit button style inside cards */
+.memories-card button.edit-btn {
+  background-color: #34495e;
+  color: white;
+}
+
+.memories-card button.edit-btn:hover {
+  background-color: #2c3e50;
 }
 
 .memories-form {
@@ -282,8 +317,8 @@ button[type="submit"]:hover {
   font-weight: bold;
 }
 
-.memories-form input[type="text"], 
-.memories-form input[type="date"], 
+.memories-form input[type="text"],
+.memories-form input[type="date"],
 .memories-form textarea {
   width: calc(100% - 130px);
   padding: 8px;
@@ -292,48 +327,44 @@ button[type="submit"]:hover {
   box-sizing: border-box;
 }
 
-.memories-card { 
-  display: grid; 
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
-  gap: 12px; 
-} 
-
-.memories-card > div { 
-  background: #fff; 
-  padding: 10px; 
-  border-radius: 6px; 
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
-  border: 1px solid #eee; 
-  animation: fadeIn 0.4s ease-out; 
-  display: flex;             
-  flex-direction: column; 
- 
-} 
-
-.card-link { 
-  display: flex;            
-  flex-direction: column;    
-  text-decoration: none; 
-  color: inherit; 
-  height: 100%; 
+.memories-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
 }
 
-.memories-card img { 
-  max-height: 140px; 
-  width: 100%; 
+.memories-card > div {
+  background: #fff;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border: 1px solid #eee;
+  animation: fadeIn 0.4s ease-out;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
   height: 100%;
-  border-radius: 4px; 
-  object-fit: cover; 
 }
 
-
+.memories-card img {
+  max-height: 140px;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  object-fit: cover;
+}
 
 .memories-card > div:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 10px rgba(0,0,0,0.15);
   transition: all 0.2s ease-in-out;
 }
-
 
 @keyframes fadeIn {
   from {
@@ -345,7 +376,6 @@ button[type="submit"]:hover {
     transform: translateY(0);
   }
 }
-
 
 /* MILESTONES */
 
@@ -391,13 +421,46 @@ button[type="submit"]:hover {
   background-color: #606062;
 }
 
+/* Update button in the form when editing */
+button[type="submit"].update-btn {
+  background-color: #2980b9;
+  color: white;
+}
+
+button[type="submit"].update-btn:hover {
+  background-color: #1f6391;
+}
+
+/* Aligns Edit and Delete buttons side-by-side at the bottom of the card */
+.milestone-card .card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
 .milestone-card button {
+  flex: 1;
   background-color: #0f0e0d;
   color: white;
+  margin-right: 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  border-radius: 4px;
 }
 
 .milestone-card button:hover {
   background-color: #606062;
+}
+
+/* Edit button inside the milestone card */
+.milestone-card button.edit-btn {
+  background-color: #34495e;
+  color: white;
+}
+
+.milestone-card button.edit-btn:hover {
+  background-color: #2c3e50;
 }
 
 .milestone-form {
@@ -405,7 +468,7 @@ button[type="submit"]:hover {
   padding: 20px;
   border-radius: 8px;
   border: 1px solid #ddd;
-  animation: fadeIn 0.4s ease-out; 
+  animation: fadeIn 0.4s ease-out;
 }
 
 .milestone-form label {
@@ -414,8 +477,8 @@ button[type="submit"]:hover {
   font-weight: bold;
 }
 
-.milestone-form input[type="text"], 
-.milestone-form input[type="date"], 
+.milestone-form input[type="text"],
+.milestone-form input[type="date"],
 .milestone-form textarea {
   width: calc(100% - 130px);
   padding: 8px;
@@ -430,31 +493,31 @@ button[type="submit"]:hover {
   gap: 12px;
 }
 
-.milestone-card > div { 
-  background: #fff; 
-  padding: 15px; 
-  border-radius: 8px; 
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
-  border: 1px solid #eee; 
+.milestone-card > div {
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  border: 1px solid #eee;
   animation: fadeIn 0.5s ease-out;
-  display: flex;             
-  flex-direction: column;  
+  display: flex;
+  flex-direction: column;
 }
 
-.card-link { 
-  display: flex;            
-  flex-direction: column;    
-  text-decoration: none; 
-  color: inherit; 
-  height: 100%; 
+.card-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
 }
 
 .milestone-card img {
-  max-height: 140px; 
-  width: 100%; 
+  max-height: 140px;
+  width: 100%;
   height: 100%;
-  border-radius: 4px; 
-  object-fit: cover; 
+  border-radius: 4px;
+  object-fit: cover;
 }
 
 .milestone-card > div:hover {
@@ -462,7 +525,6 @@ button[type="submit"]:hover {
   box-shadow: 0 4px 10px rgba(0,0,0,0.15);
   transition: all 0.2s ease-in-out;
 }
-
 
 @keyframes fadeIn {
   from {
