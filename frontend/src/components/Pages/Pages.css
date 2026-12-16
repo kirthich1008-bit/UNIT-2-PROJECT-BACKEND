@@ -637,6 +637,133 @@ button[type="submit"].update-btn:hover {
     transform: translateY(0);
   }
 }
+/* PHOTO COMPARISSION */
+/* photo comparission */
+.monthly-comparison {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.monthly-comparison h2 {
+  color: #2c3e50;
+  margin-bottom: 6px;
+}
+
+.monthly-comparison > p {
+  color: #666;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* Month Dropdown Selectors */
+.month-selectors {
+  display: flex;
+  gap: 20px;
+  background: #f9f9f9;
+  padding: 15px 20px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  margin-bottom: 25px;
+}
+
+.month-selectors > div {
+  flex: 1;
+}
+
+.month-selectors label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.month-selectors select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* Side-by-Side Comparison Columns */
+.comparison-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.comparison-column {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.comparison-column h3 {
+  color: #2c3e50;
+  margin-top: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Photo Cards Grid */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.comparison-card {
+  background: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.comparison-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.comparison-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.comparison-card h4 {
+  color: #2c3e50;
+  margin: 10px 0 4px;
+}
+
+.comparison-card p {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 768px) {
+  .monthly-comparison {
+    padding: 12px;
+  }
+
+  .month-selectors {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .comparison-container {
+    grid-template-columns: 1fr;
+  }
+}
 
 /* LETTERS */
 
