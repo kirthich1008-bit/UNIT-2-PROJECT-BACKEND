@@ -24,6 +24,9 @@ const Navigation = () => {
                     <Link to="/gallery">Gallery</Link>
                 </li>
                 <li>
+                    <Link to="/photocomparison">Photo Comparison</Link>
+                </li>
+                <li>
                     <Link to="/letters">Letters</Link>
                 </li>
             </ul>

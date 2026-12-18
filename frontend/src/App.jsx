@@ -7,7 +7,7 @@ import ProfilePage from './components/Pages/ChildrenProfile';
 import MemoryPage from './components/Pages/Memories';
 import MilestonePage from './components/Pages/Milestones';
 import GalleryPage from './components/Pages/Gallery';
-import PhotoComparison from './components/Pages/PhotoComparission';
+import PhotoComparison from './components/Pages/PhotoComparison.jsx';
 import LettersPage from './components/Pages/Letters';
 import Footer from './components/Layout/Footer';
 import './App.css';
@@ -37,7 +37,7 @@ function App() {
                     <Route path="/memories" element={<MemoryPage />} />
                     <Route path="/milestones" element={<MilestonePage />} />
                     <Route path="/gallery" element={<GalleryPage />} />
-                    <Route path="/photocomparission" element={
+                    <Route path="/photocomparison" element={
                                                           <div>
                                                              <div className="child-selector">
                                                                  <button className={childName === 'Duggu' ? 'active' : ''}
